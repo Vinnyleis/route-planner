@@ -1,0 +1,46 @@
+const { chromium } = require('playwright');
+const fs = require('fs');
+(async () => {
+  const lines = fs.readFileSync(__dirname + '/addresses.txt', 'utf8').split('\n');
+  lines[40] = '99999 Nowhereville Blvd, Zzzqx';               // deliberately bad
+  const b = await chromium.launch({ proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } });
+  const p = await b.newPage({ viewport: { width: 1400, height: 900 } });
+  const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('requestfailed', r => errs.push('REQ ' + r.url().slice(0,90)));
+  await p.goto('http://localhost:8811/route-planner.html');
+  await p.fill('#addr', lines.join('\n'));
+  await p.fill('#start', '1 E Washington St, Phoenix, AZ 85004');
+  await p.check('#ret');
+  await p.click('#k button[data-v="5"]');
+  const t0 = Date.now();
+  await p.click('#go');
+  await p.waitForSelector('#skip', { timeout: 240000 });
+  console.log('Fail panel shown after', ((Date.now() - t0) / 1000).toFixed(0), 's:', (await p.textContent('.warn b')));
+  await p.click('#skip');
+  await p.waitForSelector('#v-res:not([hidden])', { timeout: 240000 });
+  await p.waitForFunction(() => document.querySelector('#golabel').textContent === 'Optimize routes', null, { timeout: 120000 });
+  console.log('Done after', ((Date.now() - t0) / 1000).toFixed(0), 's');
+  console.log('Summary:', (await p.textContent('#summary')).replace(/\s+/g, ' ').trim());
+  console.log('Note:', await p.textContent('#note'));
+  for (const c of await p.$$eval('.card .m', els => els.map(e => e.textContent))) console.log('  ', c);
+  const n = await p.$$eval('ol.stops li', els => els.length);
+  console.log('Stops listed:', n, '| map pins:', await p.$$eval('.pin', e => e.length), '| road lines solid:', await p.$$eval('path.leaflet-interactive', e => e.filter(x => !x.getAttribute('stroke-dasharray')).length));
+  await p.screenshot({ path: 'test/desktop.png' });
+  await p.click('.card[data-i="0"] .ch');
+  await p.waitForTimeout(800);
+  await p.screenshot({ path: 'test/desktop-open.png' });
+  const links = await p.$$eval('.card[data-i="0"] a.btn', a => a.map(x => x.href));
+  console.log('Google Maps links for route 1:', links.length, links[0].slice(0, 120) + '…');
+  // mobile
+  const m = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+  m.on('pageerror', e => errs.push('mobile: ' + e.message));
+  await m.goto('http://localhost:8811/route-planner.html');
+  await m.fill('#addr', lines.filter((_, i) => i !== 40).slice(0, 60).join('\n'));
+  await m.click('#k button[data-v="3"]');
+  await m.click('#go');
+  await m.waitForSelector('#v-res:not([hidden])', { timeout: 240000 });
+  await m.waitForFunction(() => document.querySelector('#golabel').textContent === 'Optimize routes', null, { timeout: 120000 });
+  await m.waitForTimeout(1500);
+  await m.screenshot({ path: 'test/mobile.png' });
+  console.log('Errors:', errs.length ? errs : 'none');
+  await b.close();
+})().catch(e => { console.error('E2E FAILED', e); process.exit(1); });

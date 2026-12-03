@@ -1,0 +1,8 @@
+{
+  "name": "route-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Split up to 150 stops into 1-7 optimized routes.",
+  "scripts": { "build": "python3 build.py", "test": "node test/stress.js" },
+  "dependencies": { "leaflet": "1.9.4" }
+}

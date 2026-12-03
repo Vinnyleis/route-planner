@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Route Planner</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Routes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>/*LEAFLET_CSS*/</style>
+<style>
+:root{--ink:#0f1115;--mut:#6b7280;--line:#eceef1;--soft:#f4f5f7;--card:#fff;--r:18px;--shadow:0 10px 40px rgba(15,17,21,.14),0 1px 3px rgba(15,17,21,.08)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:#e9ebee;-webkit-font-smoothing:antialiased}
+#map{position:fixed;inset:0;background:#e9ebee}
+.leaflet-tile-pane{filter:grayscale(.9) brightness(1.04) contrast(.92)}
+.leaflet-control-zoom{border:0!important;box-shadow:var(--shadow)!important;border-radius:12px!important;overflow:hidden}
+.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important;border:0!important;color:var(--ink)!important}
+.leaflet-control-attribution{background:rgba(255,255,255,.7)!important;font-size:10px}
+
+.panel{position:fixed;left:16px;top:16px;bottom:16px;width:392px;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column;z-index:1000;overflow:hidden}
+.grab{display:none}
+.ph{padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:30px;height:30px;border-radius:8px;flex:none}
+h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}
+.tabs{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.tabs button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--mut);padding:6px 14px;border-radius:8px;cursor:pointer;min-height:32px}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button:disabled{opacity:.4;cursor:default}
+.pbody{flex:1;overflow-y:auto;padding:4px 20px 16px;overscroll-behavior:contain}
+.view[hidden]{display:none}
+
+.flabel{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 8px}
+.flabel label{font-size:13px;font-weight:600}
+#count{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s,background .15s}
+textarea{height:168px;resize:none;font-size:14px;line-height:1.6}
+textarea:focus,input:focus{background:#fff;border-color:#d3d7dd}
+textarea::placeholder,input::placeholder{color:#a3a9b2}
+
+.group{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 14px;min-height:54px}
+.opt+.opt,.opt+details,details+.opt{border-top:1px solid var(--line)}
+.opt>span,.opt>label{font-size:14px;font-weight:500}
+.seg{display:flex;background:var(--soft);border-radius:9px;padding:2px;gap:1px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--mut);min-width:30px;height:30px;padding:0 8px;border-radius:7px;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.opt input[type=number]{width:74px;text-align:right;padding:7px 10px;border-radius:9px;font-size:15px}
+details{padding:0}
+details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;min-height:54px;cursor:pointer;font-size:14px;font-weight:500}
+details summary::-webkit-details-marker{display:none}
+details summary .val{color:var(--mut);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+details summary .val::after{content:"›";margin-left:8px;display:inline-block;transition:transform .15s}
+details[open] summary .val::after{transform:rotate(90deg)}
+.det{padding:0 14px 14px}
+.det .small{display:block;font-size:12px;color:var(--mut);margin:12px 2px 6px}
+.check{display:flex;align-items:center;gap:10px;font-size:14px;margin-top:10px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--ink)}
+
+.warn{background:#fff8f1;border:1px solid #fde0c2;border-radius:14px;padding:14px;margin-top:16px;font-size:13px;line-height:1.5}
+.warn input{margin-top:8px;font-size:14px;padding:9px 11px;background:#fff;border-color:#f3dcc4}
+.warn .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+.pfoot{padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;font:inherit;font-weight:600;font-size:15px;padding:0 16px;min-height:48px;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;position:relative;overflow:hidden}
+.btn.full{width:100%}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:34px;font-size:13px;border-radius:9px;padding:0 12px}
+.btn:disabled{cursor:default}
+.btn .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.16);transition:width .25s}
+.duo{display:flex;gap:8px}.duo .btn{flex:1}
+.ptext{font-size:12px;color:var(--mut);text-align:center;margin-top:8px;min-height:0}
+.ptext:empty{display:none}
+
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.stat span{font-size:11px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);margin:10px 2px 6px}
+.card{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;background:#fff}
+.ch{display:flex;align-items:center;gap:12px;padding:12px 10px 12px 14px;cursor:pointer;user-select:none;min-height:60px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 14%,transparent)}
+.ch .grow{flex:1}
+.ch .t{font-weight:650;font-size:15px}
+.ch .m{font-size:12.5px;color:var(--mut)}
+.eye{border:0;background:none;border-radius:8px;width:36px;height:36px;cursor:pointer;color:var(--mut);display:grid;place-items:center}
+.eye svg{width:18px;height:18px}
+.eye.off{opacity:.35}
+.cb{display:none;border-top:1px solid var(--line)}
+.card.open .cb{display:block}
+.acts{display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 6px}
+ol.stops{list-style:none;margin:0;padding:4px 0 8px}
+ol.stops li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start;padding:9px 14px;font-size:13.5px;cursor:pointer}
+ol.stops li:hover{background:var(--soft)}
+.num{width:22px;height:22px;border-radius:50%;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.leg{font-size:11.5px;color:var(--mut);white-space:nowrap;text-align:right;margin-top:2px}
+.addr{overflow-wrap:anywhere}
+.start{font-size:12px;color:var(--mut);padding:6px 14px 2px}
+.pin{border-radius:50%;color:#fff;font:700 10.5px/1 -apple-system,"Segoe UI",sans-serif;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.leaflet-popup-content-wrapper{border-radius:12px}
+.leaflet-container{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+@media(max-width:760px){
+  .panel{left:0;right:0;bottom:0;top:auto;width:auto;border-radius:20px 20px 0 0;height:var(--sheet,56vh);transition:height .28s cubic-bezier(.2,.8,.2,1)}
+  .panel[data-s=peek]{--sheet:178px}.panel[data-s=half]{--sheet:56vh}.panel[data-s=full]{--sheet:calc(100vh - 60px - env(safe-area-inset-top))}
+  .grab{display:block;border:0;background:none;width:100%;height:22px;padding:8px 0 0;cursor:pointer;flex:none}
+  .grab span{display:block;width:38px;height:5px;border-radius:3px;background:#d5d9de;margin:0 auto}
+  .ph{padding:6px 18px 10px}
+  .pbody{padding:2px 18px 14px}
+  .pfoot{padding:10px 18px calc(12px + env(safe-area-inset-bottom))}
+  .leaflet-top{top:env(safe-area-inset-top)}
+  .leaflet-control-zoom{display:none}
+}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<section class="panel" id="panel" data-s="half">
+  <button class="grab" id="grab" type="button" aria-label="Expand or collapse"><span></span></button>
+  <header class="ph">
+    <div class="brand"><img class="logo" alt="" src="/*ICON*/"><h1>Routes</h1></div>
+    <div class="tabs" role="tablist"><button type="button" data-t="plan" class="on">Plan</button><button type="button" data-t="res" disabled>Routes</button></div>
+  </header>
+  <div class="pbody" id="pbody">
+    <div class="view" id="v-plan">
+      <div class="flabel"><label for="addr">Stops</label><span id="count">0 / 150</span></div>
+      <textarea id="addr" placeholder="Paste addresses, one per line" spellcheck="false" autocomplete="off"></textarea>
+      <div class="group">
+        <div class="opt"><span>Routes</span><div class="seg" id="k"></div></div>
+        <div class="opt"><span>Balance by</span><div class="seg" id="mode"><button data-v="stops" class="on" type="button">Stops</button><button data-v="time" type="button">Time</button></div></div>
+        <div class="opt"><label for="svc">Minutes per stop</label><input type="number" id="svc" min="0" max="120" value="2" inputmode="numeric"></div>
+        <details id="det"><summary>Start &amp; end <span class="val" id="startSum"></span></summary>
+          <div class="det">
+            <input type="text" id="start" placeholder="7084 Route 209, Stroudsburg, PA 18360" aria-label="Start address">
+            <label class="check"><input type="checkbox" id="ret"> End every route back here</label>
+            <label class="small" for="area">Town and state, added to addresses that leave it out</label>
+            <input type="text" id="area" placeholder="Stroudsburg, PA">
+          </div>
+        </details>
+      </div>
+      <div id="fails"></div>
+    </div>
+    <div class="view" id="v-res" hidden>
+      <div class="summary" id="summary"></div>
+      <div class="note" id="note"></div>
+      <div id="routes"></div>
+    </div>
+  </div>
+  <footer class="pfoot">
+    <div id="f-plan"><button class="btn full" id="go" type="button"><span class="fill" id="pbar"></span><span id="golabel">Optimize routes</span></button></div>
+    <div id="f-res" class="duo" hidden><button class="btn ghost" id="all" type="button">Show all</button><button class="btn ghost" id="csv" type="button">Copy spreadsheet</button></div>
+    <div class="ptext" id="ptext"></div>
+  </footer>
+</section>
+
+<script id="solver">/*SOLVER*/</script>
+<script>/*LEAFLET_JS*/</script>
+<script>
+{
+const COLORS = ['#2563EB','#DC2626','#16A34A','#EA580C','#7C3AED','#0D9488','#C026D3'];
+const MAX = 150;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const mi = m => (m / 1609.344);
+const fmtMi = m => mi(m) < 10 ? mi(m).toFixed(1) : Math.round(mi(m)).toString();
+const fmtT = s => { const m = Math.round(s / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; };
+
+// ---------- inputs ----------
+let K = +(store.get('rp-k') || 3), MODE = store.get('rp-mode') || 'stops';
+$('#k').innerHTML = [1,2,3,4,5,6,7].map(n => `<button type="button" data-v="${n}">${n}</button>`).join('');
+const setSeg = (el, v) => el.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v == v));
+setSeg($('#k'), K); setSeg($('#mode'), MODE);
+$('#k').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; K = +b.dataset.v; store.set('rp-k', K); setSeg($('#k'), K); });
+$('#mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; MODE = b.dataset.v; store.set('rp-mode', MODE); setSeg($('#mode'), MODE); });
+const DEFAULT_START = '7084 Route 209, Stroudsburg, PA 18360';
+if (store.get('rp-start') === null) store.set('rp-start', DEFAULT_START);
+if (store.get('rp-ret') === null) store.set('rp-ret', '1');
+for (const id of ['addr','area','start','svc']) {
+  const el = $('#' + id), v = store.get('rp-' + id); if (v !== null) el.value = v;
+  el.addEventListener('input', () => { store.set('rp-' + id, el.value); if (id === 'addr') count(); });
+}
+$('#ret').checked = store.get('rp-ret') === '1';
+$('#ret').addEventListener('change', () => store.set('rp-ret', $('#ret').checked ? '1' : '0'));
+const lines = () => $('#addr').value.split('\n').map(s => s.trim()).filter(Boolean);
+function count(){ const n = lines().length; $('#count').textContent = n + ' / ' + MAX; $('#count').style.color = n > MAX ? '#DC2626' : ''; }
+count();
+
+// ---------- progress ----------
+let busy = false;
+function progress(p, text){ busy = true; $('#pbar').style.width = Math.round(p * 100) + '%'; $('#golabel').textContent = text; $('#ptext').textContent = ''; }
+function notice(text){ $('#ptext').textContent = text; }
+function done(){ busy = false; $('#pbar').style.width = '0'; $('#golabel').textContent = 'Optimize routes'; }
+
+// ---------- panel: tabs and phone sheet ----------
+const panel = $('#panel'), phone = () => innerWidth <= 760;
+function setTab(t){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  $('#v-plan').hidden = t !== 'plan'; $('#v-res').hidden = t !== 'res';
+  $('#f-plan').hidden = t !== 'plan'; $('#f-res').hidden = t !== 'res';
+  $('#pbody').scrollTop = 0;
+}
+$('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setTab(b.dataset.t); });
+const order = ['peek', 'half', 'full'];
+$('#grab').addEventListener('click', () => { const i = order.indexOf(panel.dataset.s); panel.dataset.s = order[(i + 1) % 3]; });
+function sheet(s){ if (phone()) panel.dataset.s = s; }
+function fit(pts){
+  if (!pts.length) return;
+  const pad = phone() ? { paddingTopLeft: [24, 40], paddingBottomRight: [24, panel.offsetHeight + 24] } : { paddingTopLeft: [panel.offsetWidth + 48, 40], paddingBottomRight: [40, 40] };
+  map.fitBounds(pts, pad);
+}
+const startSum = () => { const v = $('#start').value.trim(); $('#startSum').textContent = v ? v.split(',')[0] + ($('#ret').checked ? ' · round trip' : '') : 'None'; };
+$('#start').addEventListener('input', startSum); $('#ret').addEventListener('change', startSum); startSum();
+
+// ---------- geocoding ----------
+// 1) "lat, lng" lines are used as-is.
+// 2) Street addresses: US Census Bureau lookup (house-level accuracy, free), via JSONP.
+// 3) Otherwise OpenStreetMap Nominatim (1 request/second). A street-only match is flagged as approximate.
+let lastGeo = 0, cbN = 0;
+function censusLookup(full){
+  return new Promise(resolve => {
+    const cb = 'rpCensus' + (++cbN), s = document.createElement('script');
+    const finish = v => { clearTimeout(t); delete window[cb]; s.remove(); resolve(v); };
+    const t = setTimeout(() => finish(undefined), 15000);
+    window[cb] = d => { const m = d && d.result && d.result.addressMatches && d.result.addressMatches[0]; finish(m ? { lat: m.coordinates.y, lng: m.coordinates.x } : null); };
+    s.onerror = () => finish(undefined);
+    s.src = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?benchmark=Public_AR_Current&format=jsonp&callback=' + cb + '&address=' + encodeURIComponent(full);
+    document.head.appendChild(s);
+  });
+}
+async function osmLookup(full, wantHouse){
+  const wait = 1100 - (Date.now() - lastGeo); if (wait > 0) await sleep(wait);
+  lastGeo = Date.now();
+  const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&addressdetails=1&q=' + encodeURIComponent(full));
+  if (!r.ok) throw new Error('lookup ' + r.status);
+  const j = (await r.json())[0];
+  if (!j) return null;
+  const exact = !wantHouse || !!(j.address && j.address.house_number) || ['building', 'amenity', 'shop', 'office', 'tourism', 'leisure', 'craft'].includes(j.category);
+  return { lat: +j.lat, lng: +j.lon, approx: !exact };
+}
+// Home base: next to the Sunoco at 7074 US 209 Business, pinned so it never needs a lookup.
+const PINNED = { '7084 route 209, stroudsburg, pa 18360': { lat: 40.97179, lng: -75.25677 } };
+async function geocode(q){
+  const pinned = PINNED[q.trim().toLowerCase().replace(/\s+/g, ' ')];
+  if (pinned) return pinned;
+  const ll = q.match(/^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+  if (ll) return { lat: +ll[1], lng: +ll[2] };
+  const area = $('#area').value.trim();
+  const full = area && !q.toLowerCase().includes(area.toLowerCase().split(',')[0].trim()) ? q + ', ' + area : q;
+  const key = 'rp-geo2:' + full.toLowerCase();
+  const hit = store.get(key);
+  if (hit) return JSON.parse(hit);
+  const hasHouse = /^\s*\d+[a-z]?\b/i.test(full);
+  let res = hasHouse ? await censusLookup(full) : null;
+  if (!res) res = await osmLookup(full, hasHouse);
+  if (res && !res.approx) store.set(key, JSON.stringify(res));
+  return res;
+}
+
+// ---------- travel times (OSRM public server; falls back to estimates) ----------
+async function travelMatrix(pts, onStep){
+  const n = pts.length, B = 50;
+  const est = RouteSolver.estimateMatrix(pts);
+  const dur = est.dur.map(r => r.slice()), dist = est.dist.map(r => r.slice());
+  const blocks = []; for (let i = 0; i < n; i += B) blocks.push([...Array(Math.min(B, n - i)).keys()].map(x => x + i));
+  const jobs = []; for (let a = 0; a < blocks.length; a++) for (let b = a; b < blocks.length; b++) jobs.push(a === b ? blocks[a] : blocks[a].concat(blocks[b]));
+  let ok = true;
+  for (let j = 0; j < jobs.length; j++) {
+    onStep(j / jobs.length);
+    const idx = jobs[j];
+    const url = 'https://router.project-osrm.org/table/v1/driving/' + idx.map(i => pts[i].lng.toFixed(6) + ',' + pts[i].lat.toFixed(6)).join(';') + '?annotations=duration,distance';
+    let data = null;
+    for (let tries = 0; tries < 3 && !data; tries++) {
+      try { const r = await fetch(url); if (r.ok) { const d = await r.json(); if (d.code === 'Ok') data = d; } } catch (e) {}
+      if (!data) await sleep(1200 * (tries + 1));
+    }
+    if (!data) { ok = false; break; }
+    idx.forEach((gi, a) => idx.forEach((gj, b) => {
+      const t = data.durations[a][b], d = data.distances && data.distances[a][b];
+      if (gi !== gj && t != null) { dur[gi][gj] = t; if (d != null) dist[gi][gj] = d; }
+    }));
+  }
+  return ok ? { dur, dist, real: true } : { dur: est.dur, dist: est.dist, real: false };
+}
+
+async function roadShape(seq){
+  // seq: [{lat,lng}...]; OSRM route geometry in chunks of 90 points
+  const out = [];
+  for (let i = 0; i < seq.length - 1; i += 89) {
+    const part = seq.slice(i, i + 90);
+    const url = 'https://router.project-osrm.org/route/v1/driving/' + part.map(p => p.lng.toFixed(6) + ',' + p.lat.toFixed(6)).join(';') + '?overview=full&geometries=geojson';
+    try {
+      const r = await fetch(url); const d = await r.json();
+      if (d.code !== 'Ok') return null;
+      out.push(...d.routes[0].geometry.coordinates.map(c => [c[1], c[0]]));
+    } catch (e) { return null; }
+  }
+  return out;
+}
+
+// ---------- solver in a Web Worker so the page stays responsive ----------
+function runSolver(input){
+  return new Promise((resolve, reject) => {
+    const src = $('#solver').textContent + '\nself.onmessage=e=>self.postMessage(RouteSolver.solve(e.data));';
+    let w;
+    try { w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' }))); }
+    catch (e) { setTimeout(() => { try { resolve(RouteSolver.solve(input)); } catch (err) { reject(err); } }, 30); return; }
+    w.onmessage = e => { resolve(e.data); w.terminate(); };
+    w.onerror = e => { w.terminate(); try { resolve(RouteSolver.solve(input)); } catch (err) { reject(err); } };
+    w.postMessage(input);
+  });
+}
+
+// ---------- map ----------
+let map = null, layers = [], startLayer = null;
+function ensureMap(){
+  if (map) return map;
+  map = L.map('map', { zoomControl: false, attributionControl: true });
+  L.control.zoom({ position: 'topright' }).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+  return map;
+}
+const pin = (color, label, home) => L.divIcon({ className: '', html: `<div class="pin${home ? ' home' : ''}" style="width:24px;height:24px;${home ? '' : 'background:' + color}">${label}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] });
+
+ensureMap().setView([40.985, -75.205], 12);
+
+// ---------- main flow ----------
+let state = null, pendingFails = null;
+$('#go').addEventListener('click', () => optimize());
+
+async function optimize(skipFailed){
+  const raw = lines();
+  if (busy) return;
+  if (!raw.length) { notice('Add at least one address.'); return; }
+  if (raw.length > MAX) { notice(`That's ${raw.length} addresses. The limit is ${MAX}.`); return; }
+  $('#go').disabled = true; $('#fails').innerHTML = '';
+  try {
+    const startQ = $('#start').value.trim();
+    const queries = (startQ ? [startQ] : []).concat(raw);
+    const found = [], failed = [];
+    for (let i = 0; i < queries.length; i++) {
+      progress(0.05 + 0.45 * i / queries.length, `Finding addresses ${i + 1} of ${queries.length}`);
+      let g = null; try { g = await geocode(queries[i]); } catch (e) { g = null; }
+      if (g) found.push({ q: queries[i], ...g, isStart: startQ && i === 0 });
+      else failed.push({ q: queries[i], isStart: startQ && i === 0 });
+    }
+    const approx = found.filter(f => f.approx);
+    if ((failed.length || approx.length) && !skipFailed) { showFails(failed, approx); done(); return; }
+    const depot = found.find(f => f.isStart) || null;
+    const stops = found.filter(f => !f.isStart);
+    if (!stops.length) { done(); notice('None of the addresses could be found.'); return; }
+
+    const pts = depot ? [depot, ...stops] : stops;
+    progress(0.5, 'Getting drive times');
+    const M = await travelMatrix(pts, f => progress(0.5 + 0.25 * f, 'Getting drive times'));
+    const pad = m => depot ? m : [new Array(stops.length + 1).fill(0), ...m.map(r => [0, ...r])];
+    const D = pad(M.dur), DI = pad(M.dist);
+
+    progress(0.78, 'Optimizing');
+    const closed = !!depot && $('#ret').checked;
+    const svc = Math.max(0, +$('#svc').value || 0) * 60;
+    const res = await runSolver({ D, coords: stops.map(s => ({ lat: s.lat, lng: s.lng })), depot: depot && { lat: depot.lat, lng: depot.lng }, k: K, mode: MODE, closed, serviceSec: svc, timeLimit: stops.length > 60 ? 4000 : 2000, seed: 11 });
+
+    // Colour order: by compass direction of each route's centre, for stable reading.
+    const routes = res.routes.map(r => {
+      const legs = r.map((v, i) => { const from = i === 0 ? 0 : r[i - 1]; return { stop: stops[v - 1], t: from === 0 && !depot ? 0 : D[from][v], d: from === 0 && !depot ? 0 : DI[from][v] }; });
+      const back = closed ? { t: D[r[r.length - 1]][0], d: DI[r[r.length - 1]][0] } : null;
+      const drive = legs.reduce((a, l) => a + l.t, 0) + (back ? back.t : 0);
+      const dist = legs.reduce((a, l) => a + l.d, 0) + (back ? back.d : 0);
+      const cx = r.reduce((a, v) => a + stops[v - 1].lng, 0) / r.length, cy = r.reduce((a, v) => a + stops[v - 1].lat, 0) / r.length;
+      return { legs, back, drive, dist, time: drive + r.length * svc, cx, cy };
+    });
+    const mx = routes.reduce((a, r) => a + r.cx, 0) / routes.length, my = routes.reduce((a, r) => a + r.cy, 0) / routes.length;
+    routes.sort((a, b) => Math.atan2(a.cy - my, a.cx - mx) - Math.atan2(b.cy - my, b.cx - mx));
+    routes.forEach((r, i) => r.color = COLORS[i]);
+    state = { routes, depot, closed, real: M.real, failed, svc };
+    render();
+    progress(0.95, 'Drawing roads');
+    await drawRoads();
+    done();
+  } catch (e) {
+    done(); notice('Something went wrong: ' + e.message + '. Check your connection and try again.');
+  } finally { $('#go').disabled = false; if (busy) done(); }
+}
+
+function showFails(failed, approx){
+  pendingFails = failed.concat(approx);
+  const msg = [failed.length ? `Couldn't find ${failed.length} address${failed.length > 1 ? 'es' : ''}` : '', approx.length ? `${approx.length} could only be placed on the street, not the exact house` : ''].filter(Boolean).join(', and ');
+  $('#fails').innerHTML = `<div class="warn"><b>${msg}.</b> Check the spelling or add the ZIP code, then retry. Continue uses the street location and skips anything not found.
+    ${pendingFails.map((f, i) => `<input type="text" data-i="${i}" value="${esc(f.q)}" aria-label="Address ${i + 1}">`).join('')}
+    <div class="row"><button class="btn sm" id="retry" type="button">Update and retry</button><button class="btn ghost sm" id="skip" type="button">Continue</button></div></div>`;
+  $('#retry').onclick = () => {
+    let text = $('#addr').value, start = $('#start').value;
+    $('#fails').querySelectorAll('input').forEach(inp => {
+      const f = pendingFails[+inp.dataset.i];
+      if (f.isStart) start = inp.value.trim(); else text = text.split('\n').map(l => l.trim() === f.q ? inp.value.trim() : l).join('\n');
+    });
+    $('#addr').value = text; $('#start').value = start; store.set('rp-addr', text); store.set('rp-start', start); count();
+    optimize();
+  };
+  $('#skip').onclick = () => optimize(true);
+}
+
+function render(){
+  const { routes, depot, real, failed } = state;
+  const tb = document.querySelector('.tabs [data-t=res]'); tb.disabled = false; setTab('res'); sheet('half');
+  const stopsN = routes.reduce((a, r) => a + r.legs.length, 0);
+  const dist = routes.reduce((a, r) => a + r.dist, 0), drive = routes.reduce((a, r) => a + r.drive, 0);
+  const longest = Math.max(...routes.map(r => r.time));
+  $('#summary').innerHTML = `<div class="stat"><b>${stopsN}</b><span>stops · ${routes.length} route${routes.length > 1 ? 's' : ''}</span></div>
+    <div class="stat"><b>${fmtMi(dist)} mi</b><span>total driving</span></div>
+    <div class="stat"><b>${fmtT(longest).replace(' min', 'm').replace(' h ', 'h ')}</b><span>longest route</span></div>`;
+  $('#note').textContent = (real ? 'Based on real road drive times.' : 'Road data was unavailable, so drive times are estimated from straight-line distance.')
+    + (failed.length ? ` ${failed.length} address${failed.length > 1 ? 'es were' : ' was'} skipped.` : '') + ` Total drive time ${fmtT(drive)}.`;
+  $('#routes').innerHTML = routes.map((r, i) => `
+    <div class="card${routes.length === 1 ? ' open' : ''}" data-i="${i}">
+      <div class="ch"><span class="dot" style="background:${r.color};color:${r.color}"></span>
+        <div class="grow"><div class="t">Route ${i + 1}</div><div class="m">${r.legs.length} stops · ${fmtMi(r.dist)} mi · ${fmtT(r.time)}</div></div>
+        <button class="eye" type="button" title="Show or hide on map" aria-label="Show or hide route ${i + 1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <div class="cb">
+        <div class="acts">${gmapsLinks(r, i)}<button class="btn ghost sm cp" type="button">Copy</button></div>
+        ${depot ? `<div class="start">Start: ${esc(depot.q)}</div>` : ''}
+        <ol class="stops">${r.legs.map((l, j) => `<li data-j="${j}"><span class="num" style="background:${r.color}">${j + 1}</span><span class="addr">${esc(l.stop.q)}</span><span class="leg">${j === 0 && !depot ? 'start here' : fmtMi(l.d) + ' mi · ' + fmtT(l.t)}</span></li>`).join('')}</ol>
+        ${r.back ? `<div class="start" style="padding-bottom:10px">Back to start: ${fmtMi(r.back.d)} mi · ${fmtT(r.back.t)}</div>` : ''}
+      </div>
+    </div>`).join('');
+  drawMarkers();
+}
+
+function gmapsLinks(r){
+  // Google Maps allows ~9 stops between start and end per link, so long routes are split into parts.
+  const pts = (state.depot ? [state.depot] : []).concat(r.legs.map(l => l.stop)).concat(state.closed ? [state.depot] : []);
+  const ll = p => p.lat.toFixed(6) + ',' + p.lng.toFixed(6);
+  const links = [];
+  for (let i = 0; i < pts.length - 1; i += 10) {
+    const part = pts.slice(i, i + 11);
+    const url = 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + ll(part[0]) + '&destination=' + ll(part[part.length - 1]) + (part.length > 2 ? '&waypoints=' + part.slice(1, -1).map(ll).join('%7C') : '');
+    links.push(url);
+  }
+  const off = state.depot ? 0 : 1, total = r.legs.length;
+  return links.map((u, i) => {
+    const a = Math.max(1, i * 10 + off), b = Math.min(total, i * 10 + 10 + off - (state.depot ? 0 : 0));
+    return `<a class="btn sm" href="${u}" target="_blank" rel="noopener">${links.length > 1 ? 'Navigate ' + a + '–' + b : 'Navigate'}</a>`;
+  }).join('');
+}
+
+function drawMarkers(){
+  ensureMap();
+  layers.forEach(l => l.remove()); layers = [];
+  if (startLayer) startLayer.remove();
+  const all = [];
+  state.routes.forEach((r, i) => {
+    const g = L.layerGroup();
+    const path = r.legs.map(l => [l.stop.lat, l.stop.lng]);
+    r.line = L.polyline(path, { color: r.color, weight: 3, opacity: .55, dashArray: '4 6' }).addTo(g);
+    r.legs.forEach((l, j) => {
+      const m = L.marker([l.stop.lat, l.stop.lng], { icon: pin(r.color, j + 1) }).bindPopup(`<b>Route ${i + 1}, stop ${j + 1}</b><br>${esc(l.stop.q)}`);
+      m.addTo(g); l.marker = m; all.push([l.stop.lat, l.stop.lng]);
+    });
+    g.addTo(map); layers.push(g); r.group = g; r.visible = true;
+  });
+  setTimeout(() => { map.invalidateSize(); fit(all); }, 320);
+}
+
+async function drawRoads(){
+  for (const r of state.routes) {
+    const seq = r.legs.map(l => l.stop);
+    if (seq.length < 2) continue;
+    const shape = await roadShape(seq);
+    if (shape && r.line) { r.line.setLatLngs(shape); r.line.setStyle({ dashArray: null, opacity: .8, weight: 4 }); }
+  }
+}
+
+$('#routes').addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const r = state.routes[+card.dataset.i];
+  if (e.target.closest('.eye')) {
+    r.visible = !r.visible; r.visible ? r.group.addTo(map) : r.group.remove();
+    e.target.closest('.eye').classList.toggle('off', !r.visible); return;
+  }
+  if (e.target.closest('.cp')) {
+    const text = `Route ${+card.dataset.i + 1}\n` + (state.depot ? 'Start: ' + state.depot.q + '\n' : '') + r.legs.map((l, j) => `${j + 1}. ${l.stop.q}`).join('\n');
+    copy(text, e.target.closest('.cp')); return;
+  }
+  const li = e.target.closest('li');
+  if (li) { const l = r.legs[+li.dataset.j]; if (!r.visible) { r.visible = true; r.group.addTo(map); card.querySelector('.eye').classList.remove('off'); } sheet('peek'); setTimeout(() => { map.setView([l.stop.lat, l.stop.lng], Math.max(map.getZoom(), 15)); if (phone()) map.panBy([0, panel.offsetHeight / 2]); l.marker.openPopup(); }, 300); return; }
+  if (e.target.closest('a')) return;
+  if (e.target.closest('.ch')) {
+    const open = card.classList.toggle('open');
+    if (open && r.visible) fit(r.legs.map(l => [l.stop.lat, l.stop.lng]));
+  }
+});
+
+$('#all').addEventListener('click', () => {
+  if (!state) return;
+  state.routes.forEach(r => { r.visible = true; r.group.addTo(map); });
+  document.querySelectorAll('.eye').forEach(b => b.classList.remove('off'));
+  sheet('peek'); setTimeout(() => fit(state.routes.flatMap(r => r.legs.map(l => [l.stop.lat, l.stop.lng]))), 300);
+});
+
+$('#csv').addEventListener('click', e => {
+  if (!state) return;
+  const rows = [['Route', 'Stop', 'Address', 'Latitude', 'Longitude', 'Leg miles', 'Leg minutes']];
+  state.routes.forEach((r, i) => r.legs.forEach((l, j) => rows.push([i + 1, j + 1, l.stop.q, l.stop.lat.toFixed(6), l.stop.lng.toFixed(6), mi(l.d).toFixed(2), (l.t / 60).toFixed(1)])));
+  copy(rows.map(r => r.map(c => /[\t\n"]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c).join('\t')).join('\n'), e.target);
+});
+
+async function copy(text, btn){
+  const old = btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); btn.textContent = 'Copied'; } catch (_) { btn.textContent = 'Copy failed'; } t.remove(); }
+  setTimeout(() => btn.textContent = old, 1500);
+}
+}
+</script>
+</body>
+</html>

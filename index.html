@@ -701,6 +701,13 @@ h1{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0}
 .flabel{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 8px}
 .flabel label{font-size:13px;font-weight:600}
 #count{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.fright{display:flex;align-items:center;gap:10px}
+.mic{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:6px 12px 6px 10px;cursor:pointer}
+.mic svg{width:16px;height:16px}
+.mic.on{background:#DC2626;color:#fff;animation:micp 1.4s ease-in-out infinite}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
+#heard{font-size:13px;color:var(--mut);margin:6px 2px 0;min-height:0}
+#heard:empty{display:none}
 textarea,input[type=text],input[type=number]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s,background .15s}
 textarea{height:168px;resize:none;font-size:14px;line-height:1.6}
 textarea:focus,input:focus{background:#fff;border-color:#d3d7dd}
@@ -793,8 +800,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
   </header>
   <div class="pbody" id="pbody">
     <div class="view" id="v-plan">
-      <div class="flabel"><label for="addr">Stops</label><span id="count">0 / 150</span></div>
+      <div class="flabel"><label for="addr">Stops</label><span class="fright"><button type="button" class="mic" id="mic" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="miclabel">Speak</span></button><span id="count">0 / 150</span></span></div>
       <textarea id="addr" placeholder="Paste addresses, one per line" spellcheck="false" autocomplete="off"></textarea>
+      <div id="heard" aria-live="polite"></div>
       <div class="group">
         <div class="opt"><span>Routes</span><div class="seg" id="k"></div></div>
         <div class="opt"><span>Balance by</span><div class="seg" id="mode"><button data-v="stops" class="on" type="button">Stops</button><button data-v="time" type="button">Time</button></div></div>
@@ -1237,6 +1245,71 @@ $('#ret').addEventListener('change', () => store.set('rp-ret', $('#ret').checked
 const lines = () => $('#addr').value.split('\n').map(s => s.trim()).filter(Boolean);
 function count(){ const n = lines().length; $('#count').textContent = n + ' / ' + MAX; $('#count').style.color = n > MAX ? '#DC2626' : ''; }
 count();
+
+// ---------- voice: say stops out loud ----------
+// Tap Speak, then say each address and pause. Each pause adds a new line.
+// Say "next" to start a new line, "undo" or "scratch that" to remove the last line,
+// "3 routes" to set the route count, and "optimize" or "done" to plan the routes.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const NUMW = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7};
+function addrText(t){
+  return t.replace(/\s+comma\b/gi, ',').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim()
+    .replace(/(^|\s)([a-z])/g, (m, a, c) => a + c.toUpperCase())
+    .replace(/\b(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nc|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc)(\s+\d{5})?$/i, (m, st, zip) => st.toUpperCase() + (zip || ''));
+}
+function addLine(t){
+  t = addrText(t); if (!t) return;
+  const el = $('#addr'), v = el.value.replace(/\s+$/, '');
+  el.value = (v ? v + '\n' : '') + t + '\n';
+  el.scrollTop = el.scrollHeight; store.set('rp-addr', el.value); count();
+}
+function undoLine(){
+  const el = $('#addr'), ls = el.value.split('\n').filter(l => l.trim());
+  ls.pop(); el.value = ls.length ? ls.join('\n') + '\n' : ''; store.set('rp-addr', el.value); count();
+}
+let rec = null, listening = false;
+function micUI(){
+  $('#mic').classList.toggle('on', listening); $('#mic').setAttribute('aria-pressed', listening);
+  $('#miclabel').textContent = listening ? 'Stop' : 'Speak';
+  if (!listening) $('#heard').textContent = '';
+  else if (!$('#heard').textContent) $('#heard').textContent = 'Listening… say an address, then pause.';
+}
+function handleSpeech(said){
+  const parts = said.split(/\b(?:next stop|next one|next|new line|new stop)\b/i);
+  for (let raw of parts) {
+    raw = raw.trim().replace(/[.!?]+$/, ''); if (!raw) continue;
+    const low = raw.toLowerCase();
+    if (/^(undo|scratch that|delete that|remove that|oops)$/.test(low)) { undoLine(); $('#heard').textContent = 'Removed last stop.'; continue; }
+    const rm = low.match(/^(?:use |make it )?(\d|one|two|three|four|five|six|seven) routes?$/);
+    if (rm) { const n = +(NUMW[rm[1]] || rm[1]); if (n >= 1 && n <= 7) { K = n; store.set('rp-k', K); setSeg($('#k'), K); $('#heard').textContent = n + (n === 1 ? ' route' : ' routes') + ' set.'; } continue; }
+    if (/^(optimize|optimise|optimize routes?|plan (it|routes?)|done|go|that's it|that's all)$/.test(low)) { stopMic(); if (!busy) optimize(); return; }
+    if (/^(stop|stop listening)$/.test(low)) { stopMic(); return; }
+    addLine(raw); $('#heard').textContent = 'Added: ' + addrText(raw);
+  }
+}
+function startMic(){
+  rec = new SR(); rec.lang = navigator.language || 'en-US'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i];
+      if (r.isFinal) handleSpeech(r[0].transcript); else interim += r[0].transcript;
+    }
+    if (interim && listening) $('#heard').textContent = '“' + interim.trim() + '”';
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { listening = false; micUI(); notice('Microphone access is blocked. Allow it in your browser settings to speak your stops.'); }
+  };
+  // Browsers stop listening after a silence; keep going until the person taps Stop.
+  rec.onend = () => { if (listening) { try { rec.start(); } catch (_) { listening = false; micUI(); } } };
+  listening = true; micUI();
+  try { rec.start(); } catch (_) { listening = false; micUI(); }
+}
+function stopMic(){ listening = false; micUI(); if (rec) { try { rec.stop(); } catch (_) {} } }
+if (SR) {
+  $('#mic').hidden = false;
+  $('#mic').addEventListener('click', () => listening ? stopMic() : startMic());
+}
 
 // ---------- progress ----------
 let busy = false;

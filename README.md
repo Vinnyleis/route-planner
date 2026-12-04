@@ -12,6 +12,7 @@ Split up to 150 stops into 1–7 efficient routes, with each route ordered so th
 ## What it does
 
 - Paste up to 150 addresses, one per line (or `lat, lng` coordinates).
+- Or tap **Speak** and say your stops out loud. Pause after each address (or say "next") to start a new line. Say "scratch that" to remove the last one, "4 routes" to set the number of routes, and "optimize" when you're done.
 - Choose 1–7 routes and whether to balance them by **stop count** or **time**.
 - Every route starts and ends at the home base (7084 Route 209, Stroudsburg, PA, next to the Sunoco). You can change this under **Start & end**.
 - Each route gets its own color on the map, numbered stops in driving order, the real roads drawn, and miles and minutes for every leg.
